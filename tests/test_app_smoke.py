@@ -1,9 +1,13 @@
 from dataclasses import replace
+from pathlib import Path
 
 from streamlit.testing.v1 import AppTest
 
 from src.config import Settings
 from src.schemas import AgentResult, RefereeDecision
+
+
+APP_PATH = Path(__file__).resolve().parents[1] / "app.py"
 
 
 def test_fresh_checkout_shows_setup_without_creating_an_index(tmp_path, monkeypatch):
@@ -14,7 +18,7 @@ def test_fresh_checkout_shows_setup_without_creating_an_index(tmp_path, monkeypa
     )
     monkeypatch.setattr("src.config.get_settings", lambda: settings)
 
-    app = AppTest.from_file("app.py").run(timeout=15)
+    app = AppTest.from_file(APP_PATH).run(timeout=15)
 
     assert len(app.exception) == 0
     assert any(heading.value == "Set up the rulebook" for heading in app.subheader)
@@ -58,7 +62,7 @@ def test_ready_app_loads_an_example_and_displays_a_rules_answer(tmp_path, monkey
 
     monkeypatch.setattr("src.rag.referee_agent.RefereeAgent", FakeAgent)
 
-    app = AppTest.from_file("app.py").run(timeout=15)
+    app = AppTest.from_file(APP_PATH).run(timeout=15)
     assert len(app.exception) == 0
     assert "Football Referee Laws Assistant" in app.title[0].value
     assert [tab.label for tab in app.tabs] == ["Scenario analysis", "Ask the Laws", "Knowledge base"]
