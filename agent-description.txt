@@ -1,0 +1,29 @@
+Football Referee Laws Assistant
+
+The agent is an evidence-backed training assistant based on the IFAB Laws of the Game 2026/27.
+
+Core workflow:
+
+1. The IFAB PDF is parsed into page-aware, Law-aware chunks that fit the embedding model's tokenizer budget.
+2. Chunks are embedded locally with all-MiniLM-L6-v2 and saved in persistent Chroma storage.
+3. A user either asks a rules question or describes a hypothetical match incident in English.
+4. Scenario extraction supplies keyword hints and leaves ambiguous details such as severity unknown.
+5. Topic-aware retrieval searches relevant Laws and protocols as well as the general index.
+6. A compiled LangGraph routes scenario and question requests through explicit preparation, retrieval, and generation nodes.
+7. LangChain Chroma retrieves passages from the persistent collection, and an LCEL prompt pipeline calls OpenRouter through `ChatOpenAI`.
+8. The final English response explains the decision with valid source labels or reports insufficient evidence.
+9. Optional LangSmith tracing records the graph run and nested LangChain operations when enabled through environment variables.
+
+The application provides two modes:
+
+- Ask the Laws: direct questions about the rulebook.
+- Scenario analysis: conditional match-decision support with decision, restart, sanction, reasoning, missing facts, and citations.
+
+Knowledge-base lifecycle:
+
+- `python -m src.cli ingest` performs the initial build.
+- `streamlit run app.py` only opens the existing database.
+- `python -m src.cli sync` refreshes changed PDFs or chunking versions and removes passages for missing sources.
+- `python -m src.cli ingest --rebuild` is an explicit recovery or edition-migration operation.
+
+The initial scope excludes live-match automation, video analysis, multilingual support, competition-specific regulations, automatic background synchronization, and production infrastructure.

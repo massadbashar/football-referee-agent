@@ -1,0 +1,16 @@
+Football Referee Laws Assistant
+
+Build an English-language RAG application that helps football referees and learners explore the IFAB Laws of the Game and analyze hypothetical match incidents.
+
+The application must:
+- Ingest the IFAB Laws of the Game PDF through an explicit command.
+- Persist embeddings and chunks in a local Chroma database.
+- Never index or synchronize documents during normal application startup.
+- Answer general questions about the Laws in English.
+- Analyze a described incident and discuss the decision, restart, disciplinary action, reasoning, and missing facts.
+- Cite the retrieved Law, section, edition, and PDF page.
+- Use a local English embedding model and an OpenRouter chat model.
+- Use LangChain for vector retrieval, prompts, and model integration.
+- Use a compiled LangGraph workflow with separate scenario and question branches.
+- Support optional LangSmith tracing without requiring it for local execution.
+- Treat the output as training and decision support, not as a replacement for the match referee.

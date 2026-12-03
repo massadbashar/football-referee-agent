@@ -1,0 +1,1 @@
+"""Football Referee RAG assistant."""
